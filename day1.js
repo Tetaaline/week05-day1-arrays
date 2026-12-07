@@ -83,3 +83,11 @@ const discounted = products.map((product) => ({
 }))
 console.log("15. Discounted products:", discounted)
 console.log("15. Original first price is unchanged:", products[0].price)
+
+// Challenge: search products by name
+function searchProducts(query) {
+  return products.filter((product) =>
+    product.name.toLowerCase().includes(query.toLowerCase())
+  )
+}
+console.log("Challenge: search 'AN':", searchProducts("AN"))
