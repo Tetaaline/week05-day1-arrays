@@ -40,3 +40,20 @@ console.log("7. Any product over 1,400 RWF:", hasExpensive)
 // 8. All ratings above 3.5?
 const allRatedWell = products.every((product) => product.rating > 3.5)
 console.log("8. All ratings above 3.5:", allRatedWell)
+
+// 9. Total stock
+const totalStock = products.reduce((total, product) => total + product.stock, 0)
+console.log("9. Total stock:", totalStock)
+
+// 10. Total value of stock
+const stockValue = products.reduce((total, product) => total + product.price * product.stock, 0)
+console.log("10. Total stock value (RWF):", stockValue)
+
+// 11. Average rating
+const ratingSum = products.reduce((total, product) => total + product.rating, 0)
+const averageRating = (ratingSum / products.length).toFixed(2)
+console.log("11. Average rating:", averageRating)
+
+// 12. Sorted by price, cheapest first
+const sortedByPrice = products.toSorted((a, b) => a.price - b.price)
+console.log("12. Sorted by price:", sortedByPrice.map((product) => product.name))
