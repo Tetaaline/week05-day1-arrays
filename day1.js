@@ -24,3 +24,19 @@ console.log("3. Fruits:", fruits)
 // 4. Out of stock products
 const outOfStock = products.filter((product) => product.stock === 0)
 console.log("4. Out of stock:", outOfStock)
+
+// 5. Product with id 5
+const productFive = products.find((product) => product.id === 5)
+console.log("5. Product with id 5:", productFive)
+
+// 6. Index of Beans
+const beansIndex = products.findIndex((product) => product.name === "Beans")
+console.log("6. Index of Beans:", beansIndex)
+
+// 7. Any product over 1,400 RWF?
+const hasExpensive = products.some((product) => product.price > 1400)
+console.log("7. Any product over 1,400 RWF:", hasExpensive)
+
+// 8. All ratings above 3.5?
+const allRatedWell = products.every((product) => product.rating > 3.5)
+console.log("8. All ratings above 3.5:", allRatedWell)
