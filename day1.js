@@ -57,3 +57,29 @@ console.log("11. Average rating:", averageRating)
 // 12. Sorted by price, cheapest first
 const sortedByPrice = products.toSorted((a, b) => a.price - b.price)
 console.log("12. Sorted by price:", sortedByPrice.map((product) => product.name))
+
+// 13. Count of products per category
+const categoryCount = products.reduce((counts, product) => {
+  counts[product.category] = (counts[product.category] || 0) + 1
+  return counts
+}, {})
+console.log("13. Count per category:", categoryCount)
+
+const groupedByCategory = Object.groupBy(products, (product) => product.category)
+console.log("13. Grouped with Object.groupBy:", groupedByCategory)
+
+// 14. In-stock vegetables, A to Z
+const vegetableNames = products
+  .filter((product) => product.category === "vegetable" && product.stock > 0)
+  .map((product) => product.name)
+  .toSorted()
+  .join(", ")
+console.log("14. In-stock vegetables:", vegetableNames)
+
+// 15. Prices with 10% discount
+const discounted = products.map((product) => ({
+  ...product,
+  price: Math.round(product.price * 0.9),
+}))
+console.log("15. Discounted products:", discounted)
+console.log("15. Original first price is unchanged:", products[0].price)
